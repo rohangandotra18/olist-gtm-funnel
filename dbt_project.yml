@@ -1,0 +1,24 @@
+name: olist_gtm_funnel
+version: "0.1.0"
+config-version: 2
+profile: olist_gtm_funnel
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+
+vars:
+  # Folder holding the raw Kaggle CSVs. Override for testing:
+  #   dbt build --vars '{raw_dir: path/to/fixtures}'
+  raw_dir: data/raw
+  # Window for "revenue after close" metrics.
+  revenue_window_days: 180
+
+models:
+  olist_gtm_funnel:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table

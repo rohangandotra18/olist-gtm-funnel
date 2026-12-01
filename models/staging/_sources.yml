@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: olist
+    description: Raw Olist CSVs from Kaggle (marketing-funnel-olist + brazilian-ecommerce).
+    meta:
+      external_location: "read_csv_auto('{{ var('raw_dir') }}/{name}.csv', header = true)"
+    tables:
+      - name: olist_marketing_qualified_leads_dataset
+        description: One row per MQL (~8K, Jun 2017 - Jun 2018).
+      - name: olist_closed_deals_dataset
+        description: One row per WON deal only. Lost MQLs never appear here.
+      - name: olist_orders_dataset
+      - name: olist_order_items_dataset

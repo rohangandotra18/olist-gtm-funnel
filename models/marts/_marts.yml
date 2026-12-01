@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: fct_leads
+    description: One row per MQL with outcome, close timing and post-close seller revenue.
+    columns:
+      - name: mql_id
+        tests: [unique, not_null]
+      - name: is_won
+        tests: [not_null]
+  - name: mart_funnel_by_source
+    description: Channel scorecard (MQL -> won -> activated -> GMV).
+    columns:
+      - name: lead_source
+        tests: [unique, not_null]
+  - name: mart_funnel_by_month
+    columns:
+      - name: contact_month
+        tests: [unique, not_null]
+  - name: mart_rep_performance
+    columns:
+      - name: sr_id
+        tests: [unique, not_null]

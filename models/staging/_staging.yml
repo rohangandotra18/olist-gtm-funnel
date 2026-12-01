@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_mqls
+    columns:
+      - name: mql_id
+        tests: [unique, not_null]
+      - name: lead_source
+        tests: [not_null]
+  - name: stg_closed_deals
+    columns:
+      - name: mql_id
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_mqls')
+                field: mql_id
+      - name: seller_id
+        tests: [not_null]
+  - name: stg_orders
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+  - name: stg_order_items
+    columns:
+      - name: order_id
+        tests: [not_null]

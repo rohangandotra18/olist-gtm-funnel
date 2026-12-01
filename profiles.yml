@@ -1,0 +1,7 @@
+olist_gtm_funnel:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: warehouse.duckdb
+      threads: 4
