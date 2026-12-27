@@ -12,9 +12,10 @@ Metrics per channel
 Leads and deals are resampled independently within each channel (percentile bootstrap).
 
 Run after `dbt build`:  .venv/bin/python scripts/bootstrap_channels.py
-Writes docs/channel_ci.md.
+Writes docs/channel_ci.md, and docs/channel_ci.json for the dashboard.
 """
 
+import json
 from pathlib import Path
 
 import duckdb
@@ -156,6 +157,8 @@ for a, b in COMPARISONS:
         clear = "yes" if (lo > 0 or hi < 0) else "no"
         lines.append(f"| {a} vs {b} | {LABEL[m]} | {f(est)} ({f(lo)} to {f(hi)}) | {clear} |")
 
+(ROOT / "docs" / "channel_ci.json").write_text(json.dumps(
+    {s: [round(float(v), 4) for v in ci(draws[s]["win_rate"])] for s in channels}, indent=1) + "\n")
 out = ROOT / "docs" / "channel_ci.md"
 out.write_text("\n".join(lines) + "\n")
 print("\n".join(lines))

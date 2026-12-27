@@ -50,8 +50,9 @@ sold on Olist in the following 180 days. Intervals are 95% bootstrap (10,000 res
 ## Next steps
 
 1. Get cost per lead by channel to turn the break-even into an ROI figure.
-2. Score leads at the MQL stage so SDRs can work the best social leads and skip the rest
-   (the lead-scoring model is the next project).
+2. Use a lead score to order the queue. A [first version](lead_scoring.md) puts 38% of wins in the top 20%
+   of leads, but it can't separate good social leads from bad ones. Ask social leads one or two more
+   questions at capture (company size, product category) and score them again.
 3. Make lead source a required field at capture, then re-run this analysis on the "unknown" group.
 4. A/B test landing pages for paid search to confirm or rule out its activation edge.
 
