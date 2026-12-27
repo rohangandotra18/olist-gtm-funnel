@@ -158,7 +158,7 @@ for a, b in COMPARISONS:
         lines.append(f"| {a} vs {b} | {LABEL[m]} | {f(est)} ({f(lo)} to {f(hi)}) | {clear} |")
 
 (ROOT / "docs" / "channel_ci.json").write_text(json.dumps(
-    {s: [round(float(v), 4) for v in ci(draws[s]["win_rate"])] for s in channels}, indent=1) + "\n")
+    {s: [round(float(v), 6) for v in ci(draws[s]["win_rate"])] for s in channels}, indent=1) + "\n")
 out = ROOT / "docs" / "channel_ci.md"
 out.write_text("\n".join(lines) + "\n")
 print("\n".join(lines))
